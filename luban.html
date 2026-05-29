@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUBAN COFFEE</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#050505;
+      color:#fff;
+      font-family:'Montserrat',sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* =========================
+       NAVBAR
+    ==========================*/
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.45);
+      border-bottom:1px solid rgba(212,175,55,0.15);
+    }
+
+    .nav-container{
+      width:90%;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:22px 0;
+    }
+
+    .logo{
+      font-family:'Cinzel',serif;
+      font-size:28px;
+      color:#D4AF37;
+      letter-spacing:2px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-size:14px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:#D4AF37;
+    }
+
+    .nav-links a::after{
+      content:'';
+      width:0%;
+      height:1px;
+      background:#D4AF37;
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* =========================
+       HERO SECTION
+    ==========================*/
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:120px 8%;
+      position:relative;
+      overflow:hidden;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1974&auto=format&fit=crop') center/cover;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:radial-gradient(circle,#d4af3730 0%,transparent 70%);
+      top:-200px;
+      right:-100px;
+      animation:glow 6s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.2);
+      }
+    }
+
+    .hero-content{
+      max-width:700px;
+      z-index:2;
+    }
+
+    .tag{
+      color:#D4AF37;
+      letter-spacing:4px;
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:78px;
+      line-height:1.1;
+      font-family:'Cinzel',serif;
+      color:#F6D365;
+      margin-bottom:25px;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:#ddd;
+      line-height:1.9;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:50px;
+      text-decoration:none;
+      transition:0.4s;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    .btn-gold{
+      background:#D4AF37;
+      color:#000;
+    }
+
+    .btn-gold:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 40px rgba(212,175,55,0.35);
+    }
+
+    .btn-outline{
+      border:1px solid #D4AF37;
+      color:#D4AF37;
+    }
+
+    .btn-outline:hover{
+      background:#D4AF37;
+      color:#000;
+    }
+
+    /* =========================
+       PRODUCTS
+    ==========================*/
+
+    .products{
+      padding:120px 8%;
+      background:#0b0b0b;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      font-family:'Cinzel',serif;
+      color:#D4AF37;
+      margin-bottom:20px;
+    }
+
+    .section-title p{
+      color:#aaa;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:40px;
+    }
+
+    .product-card{
+      background:#111;
+      border:1px solid rgba(212,175,55,0.12);
+      border-radius:30px;
+      overflow:hidden;
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(212,175,55,0.1);
+    }
+
+    .product-image{
+      height:320px;
+      overflow:hidden;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .product-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .product-info{
+      padding:30px;
+    }
+
+    .product-info h3{
+      color:#F6D365;
+      margin-bottom:10px;
+      font-size:26px;
+      font-family:'Cinzel',serif;
+    }
+
+    .product-info p{
+      color:#aaa;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .price{
+      color:#D4AF37;
+      font-size:22px;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    /* =========================
+       STORY SECTION
+    ==========================*/
+
+    .story{
+      padding:120px 8%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:70px;
+      align-items:center;
+      background:#050505;
+    }
+
+    .story img{
+      width:100%;
+      border-radius:30px;
+      border:1px solid rgba(212,175,55,0.15);
+    }
+
+    .story-content h2{
+      font-size:50px;
+      color:#D4AF37;
+      margin-bottom:30px;
+      font-family:'Cinzel',serif;
+    }
+
+    .story-content p{
+      color:#ccc;
+      line-height:2;
+      margin-bottom:25px;
+    }
+
+    /* =========================
+       FOOTER
+    ==========================*/
+
+    footer{
+      padding:70px 8%;
+      background:#0a0a0a;
+      border-top:1px solid rgba(212,175,55,0.1);
+      text-align:center;
+    }
+
+    footer h2{
+      color:#D4AF37;
+      font-family:'Cinzel',serif;
+      margin-bottom:15px;
+    }
+
+    footer p{
+      color:#888;
+      margin-bottom:10px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ==========================*/
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .section-title h2{
+        font-size:36px;
+      }
+
+      .story-content h2{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">LUBAN COFFEE</div>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Origin</a>
+        <a href="#">Story</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        ETHIOPIAN PREMIUM ARABICA
+      </div>
+
+      <h1>
+        Luxury Coffee Experience
+      </h1>
+
+      <p>
+        Crafted from carefully selected Ethiopian highland beans,
+        LUBAN COFFEE delivers a rich aromatic experience inspired
+        by heritage, craftsmanship, and premium roasting mastery.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-gold">SHOP NOW</a>
+        <a href="#" class="btn btn-outline">EXPLORE STORY</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="products">
+
+    <div class="section-title">
+      <h2>Premium Collection</h2>
+
+      <p>
+        Discover world-class Ethiopian coffee crafted with precision,
+        elegance, and unforgettable flavor notes.
+      </p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- CARD -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1974&auto=format&fit=crop">
+        </div>
+
+        <div class="product-info">
+
+          <h3>Medium Roast</h3>
+
+          <p>
+            Smooth body with chocolate aroma and subtle fruity finish.
+          </p>
+
+          <div class="price">$24.99</div>
+
+          <a href="#" class="btn btn-gold">
+            ADD TO CART
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974&auto=format&fit=crop">
+        </div>
+
+        <div class="product-info">
+
+          <h3>Dark Roast</h3>
+
+          <p>
+            Bold smoky richness with deep premium Ethiopian character.
+          </p>
+
+          <div class="price">$29.99</div>
+
+          <a href="#" class="btn btn-gold">
+            ADD TO CART
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1974&auto=format&fit=crop">
+        </div>
+
+        <div class="product-info">
+
+          <h3>Light Roast</h3>
+
+          <p>
+            Bright floral notes inspired by Yirgacheffe coffee farms.
+          </p>
+
+          <div class="price">$21.99</div>
+
+          <a href="#" class="btn btn-gold">
+            ADD TO CART
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STORY -->
+
+  <section class="story">
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1974&auto=format&fit=crop">
+    </div>
+
+    <div class="story-content">
+
+      <h2>
+        Born In Ethiopia
+      </h2>
+
+      <p>
+        LUBAN COFFEE sources premium Arabica beans from the lush
+        Ethiopian highlands, preserving centuries of coffee heritage.
+      </p>
+
+      <p>
+        Every roast is crafted to capture bold aroma, elegant flavor,
+        and the authentic spirit of Ethiopian coffee culture.
+      </p>
+
+      <a href="#" class="btn btn-gold">
+        READ MORE
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>LUBAN COFFEE</h2>
+
+    <p>
+      Aromatic • Soul Stirring • Premium Ethiopian Coffee
+    </p>
+
+    <p>
+      © 2026 LUBAN COFFEE — All Rights Reserved
+    </p>
+
+  </footer>
+
+</body>
+</html>
